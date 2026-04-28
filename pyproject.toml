@@ -1,0 +1,10 @@
+[project]
+name = 'pwscore-cli'
+version = '0.1.0'
+description = 'Password strength scorer for stdin input'
+authors = [{ name = 'L. Bishop' }]
+requires-python = '>=3.10'
+license = { text = 'MIT' }
+
+[project.scripts]
+pwscore = 'pwscore.cli:main'
