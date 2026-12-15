@@ -47,5 +47,24 @@ class ScoreTests(unittest.TestCase):
             score_password(123)
 
 
+class EdgeCaseTests(unittest.TestCase):
+    def test_whitespace_counts_as_length(self):
+        result = score_password('        ')
+        self.assertEqual(result.length, 8)
+        self.assertEqual(result.classes, ())
+
+    def test_single_character_score(self):
+        result = score_password('a')
+        self.assertEqual(result.score, 12)
+
+    def test_unicode_is_not_symbol(self):
+        result = score_password('pässwörd')
+        self.assertEqual(result.classes, ('lower',))
+
+    def test_twelve_character_bonus(self):
+        result = score_password('aA1!' + 'x' * 8)
+        self.assertEqual(result.score, 74)
+
+
 if __name__ == '__main__':
     unittest.main()
